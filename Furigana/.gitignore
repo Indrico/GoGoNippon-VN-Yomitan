@@ -1,0 +1,11 @@
+# Only source files and the dependency manifests belong here.
+/*
+!/.gitignore
+!/README.md
+!/*.py
+!/*.cmd
+!/readings.cjs
+!/tools/
+/tools/*
+!/tools/package.json
+!/tools/package-lock.json

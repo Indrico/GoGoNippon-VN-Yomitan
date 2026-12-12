@@ -62,6 +62,13 @@ with zipfile.ZipFile(source, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as arch
                 archive.write(file, base / relative)
     for filename in ['package.json', 'package-lock.json', 'README.md', 'AGENTS.md', 'ENGINE-NOTES.md', 'CHANGELOG.md', 'THIRD_PARTY.md', 'LICENSE', '.gitignore', '.gitattributes']:
         archive.write(ROOT / filename, base / filename)
+    # Only ship mod source. Local reading tables and backups contain game data.
+    for filename in [
+        '.gitignore', 'README.md', 'Check.cmd', 'Install.cmd', 'Restore.cmd',
+        'bgi.py', 'inspectbp.py', 'install.py', 'program.py', 'readings.cjs',
+        'table.py', 'verify.py', 'tools/package.json', 'tools/package-lock.json',
+    ]:
+        archive.write(ROOT / 'Furigana' / filename, base / 'Furigana' / filename)
     # Preferred upstream source plus exact changed files; avoid duplicating
     # fonts, WASM and other unchanged generated assets from the Chrome package.
     archive.write(ROOT / '.cache/yomitan-source.tar.gz', base / 'upstream/yomitan-26.10.12.0.tar.gz', compress_type=zipfile.ZIP_STORED)

@@ -1,5 +1,7 @@
 # GoGoNippon VN Yomitan
 
+For automatic readings above kanji in the game's own dialogue window, see the [native furigana mod](Furigana/README.md). It runs independently of the Yomitan companion and includes a way to restore the original game archive.
+
 Learn Japanese while playing **Go! Go! Nippon! (2011)**. This Windows companion places Yomitan's real dictionary popup and offline furigana over the game's original Japanese dialogue.
 
 - **Hover** over a kanji word to see its reading.
